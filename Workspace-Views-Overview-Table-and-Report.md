@@ -1,6 +1,6 @@
 # Overview, Keywords Table & Audit Report
 
-This page documents the executive summary, tabular demand exploration, diagnostic report export and built-in Methodology dialogue that tie every analysis engine together.
+This page documents the executive summary, tabular demand exploration, diagnostic report export and standalone Methodology page that tie every analysis engine together.
 
 ## 1. Overview Dashboard (`src/studio/overview-view.ts` & `src/studio/charts.ts`)
 
@@ -88,6 +88,6 @@ The **Audit Report** tab compiles a human-readable diagnostic brief suitable for
   - **Download .md**: Saves a clean Markdown version of the complete report including CrUX and Lighthouse appendices.
   - **Print / save PDF**: Invokes `window.print()`, styled by `@media print` rules in `src/styles.css` that hide navigation chrome and format report tables cleanly across pages.
 
-## 4. Methodology Modal (`MANAGE -> Methodology` / `#about-dialog`)
+## 4. Methodology Page (`MANAGE -> Methodology` / `#page-methodology`)
 
-Accessible via the sidebar button `#btn-about` or the URL hash `#about-semantic-page-structure` (wired in `src/main.ts`), the native HTML `<dialog id="about-dialog">` provides an in-app methodology overview and FAQ explaining what each view measures. It supports both backdrop-click dismissal and standard `Escape` closing, clearing the hash from the address bar on close.
+Accessible via the sidebar button `#nav-methodology` (`data-nav="methodology"`), `?nav=methodology` or the legacy URL hash `#about-semantic-page-structure` (wired in `src/main.ts`), the standalone full-width `#page-methodology` view provides an in-app reference covering the **Output Views** table (all 10 workspace and research views), the 5-item **Methodology FAQ** accordion (`<details>`) and a direct link to this Wiki. Because it is a standalone route, it can be opened without running a URL scan first.

@@ -46,7 +46,7 @@ Rather than introducing React or another runtime framework, the client studio us
 2. Each view factory (`createOverviewView`, `createOnPageView`, `createResearchView`, `createClassifierView`, `createGraphView`, `createDetailView`, `createTableView`, `createTextView`, `createReportView`, `createCruxView`, `createLighthouseView`, `createKeysView`) receives `studio` and returns a slice of `StudioHooks`.
 3. **`attachHooks(studio, hooks)`** merges those hook methods onto `studio`. Views call one another solely through hooks (for example `studio.renderTable()` or `studio.fetchJinaForCurrentPage?.(true)`), eliminating circular ES module imports.
 4. **Navigation Shell**: Uses a sticky `268px` left sidebar (`position: sticky; top: 0; height: 100vh; max-height: 100vh`) inside a flex shell (`#page-structure-studio`). `html, body` keeps `overflow-y` unset (with `overflow-x: clip` on `body` only) so `html` remains the single viewport scroll container and sticky headers/sidebar pin reliably across all routes. At `<= 1024px`, the sidebar collapses into an off-canvas drawer toggled by `#btn-mobile-menu`.
-5. **Standalone vs Scan-Scoped Views**: `analyze`, `keys`, `research` (**LLM Search**) and `classifier` (**Intent Classifier**) remain accessible even when `state.data === null`. All other workspace views redirect to `analyze` until a URL/HTML scan or offline fixture is loaded.
+5. **Standalone vs Scan-Scoped Views**: `analyze`, `keys`, `methodology`, `research` (**LLM Search**) and `classifier` (**Intent Classifier**) remain accessible even when `state.data === null`. All other workspace views redirect to `analyze` until a URL/HTML scan or offline fixture is loaded.
 
 ## Complete Module Inventory
 

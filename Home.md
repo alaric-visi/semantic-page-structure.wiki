@@ -66,7 +66,7 @@ npm test
 
 1. **[Getting Started & Deployment](Getting-Started-and-Deployment)**: Prerequisites, Vite middleware, standalone Node server (`server.mjs`), Netlify Functions deployment, offline workflow and URL deep links.
 2. **[System Architecture](System-Architecture)**: Three-runtime request convergence, SPA hook-attachment design, full `src/lib/` and `src/studio/` module inventories and browser persistence schemas.
-3. **[Overview, Keywords Table & Audit Report](Workspace-Views-Overview-Table-and-Report)**: Executive health thresholds, Next Best Actions scoring, Bing/`seodata.dev` batch lookups, UTF-8 BOM CSV exports, narrative report generation and the Methodology modal.
+3. **[Overview, Keywords Table & Audit Report](Workspace-Views-Overview-Table-and-Report)**: Executive health thresholds, Next Best Actions scoring, Bing/`seodata.dev` batch lookups, UTF-8 BOM CSV exports, narrative report generation and the Methodology page.
 4. **[Semantic Analysis Engine](Semantic-Analysis-Engine)**: `parse5` DOM sanitisation, heading tree reconstruction, exact multi-zone keyword weights, stemmer, normalisation, clustering and section support alignment.
 5. **[On-Page Analysis & Knowledge Graphs](On-Page-Analysis-and-Knowledge-Graphs)**: Porter2 stemming, Zipf IDF, Dunning $G^2$, Louvain topic clustering, Ochiai links, 3D projection and 2D/3D viewport containment geometry.
 6. **[CrUX & Lighthouse Telemetry](Performance-Telemetry-CrUX-and-Lighthouse)**: Real-user field metrics, 40-week trend sparklines, Image LCP sub-parts waterfall, browser-direct Lighthouse audits, `.lhr.json` import and all 15 official Stack Packs.

@@ -80,7 +80,7 @@ Append query parameters to jump straight into a configured view for repeatable t
 | :--- | :--- |
 | `?url=https://...` | Pre-fills the URL input and triggers a live analysis on load. |
 | `?test=1` or `?demo=test` | Loads the offline test dataset and opens **Overview**. |
-| `&nav=overview` / `onpage` / `graph` / `data` / `text` / `report` / `ux` / `lighthouse` / `research` / `classifier` / `keys` | Activates the specified sidebar route on load. |
+| `&nav=overview` / `onpage` / `graph` / `data` / `text` / `report` / `ux` / `lighthouse` / `research` / `classifier` / `methodology` / `keys` | Activates the specified sidebar route on load. |
 | `&mode=clusters` or `&mode=structure` | Selects **Topic clusters** or **Heading hierarchy** in Knowledge Graph. |
 | `&layout=network` or `&layout=tree` | Selects **Network** or **Tree** layout in Knowledge Graph. |
 | `&cooc=1` | Enables sentence co-occurrence edges in Knowledge Graph. |
@@ -92,4 +92,4 @@ Append query parameters to jump straight into a configured view for repeatable t
 | `?nav=research&demo=1` | Opens standalone **RESEARCH -> LLM Search** with the `cwv-inp` fixture loaded. |
 | `?nav=classifier&demo=1` | Opens standalone **RESEARCH -> Intent Classifier** with the **Search Intent (4-way)** preset loaded. |
 | `#api-keys` | Opens the **Integrations** API key management page directly. |
-| `#about-semantic-page-structure` | Opens the **About** modal dialogue. |
+| `#about-semantic-page-structure` | Opens the standalone **Methodology** page (also reachable via `?nav=methodology`). |
