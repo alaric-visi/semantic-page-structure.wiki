@@ -72,24 +72,25 @@ Every analytical view works offline with zero external network calls or API keys
 2. **Load Test Data** (sidebar): Populates the complete workspace instantly from `src/lib/test-data.ts` including keywords, volume metrics, CrUX history, Lighthouse LHR JSON, Stack Packs and Jina sample output.
 3. **Standalone Research Fixtures**: **LLM Search** provides three offline fixtures (`cwv-inp`, `mcp`, `tech-seo`) in `src/lib/test-llm-search-data.ts`, and **Intent Classifier** ships three pre-computed SEO presets (`search-intent`, `funnel-stage`, `serp-type`) in `src/lib/jina-classifier-service.ts`.
 
-## URL Query-String Deep Links & Hash Routes
+## Canonical Tool URLs & Deep Links
 
-Append query parameters to jump straight into a configured view for repeatable testing, demos or documentation captures:
+Every tool has its own path URL managed via the History API (`src/lib/routes.ts`) with SPA fallback (`/* -> /index.html` `200`) configured across Vite dev, `server.mjs` and `netlify.toml`:
 
-| Query / Hash | Effect |
-| :--- | :--- |
-| `?url=https://...` | Pre-fills the URL input and triggers a live analysis on load. |
-| `?test=1` or `?demo=test` | Loads the offline test dataset and opens **Overview**. |
-| `&nav=overview` / `onpage` / `graph` / `data` / `text` / `report` / `ux` / `lighthouse` / `research` / `classifier` / `methodology` / `keys` | Activates the specified sidebar route on load. |
-| `&mode=clusters` or `&mode=structure` | Selects **Topic clusters** or **Heading hierarchy** in Knowledge Graph. |
-| `&layout=network` or `&layout=tree` | Selects **Network** or **Tree** layout in Knowledge Graph. |
-| `&cooc=1` | Enables sentence co-occurrence edges in Knowledge Graph. |
-| `&labels=1` | Displays all node labels in Knowledge Graph. |
-| `&lhBuild=<id>` | Loads a specific Lighthouse Stack Pack preset (`wordpress-rocket`, `nextjs-react`, `angular`, `drupal-nitropack`, `magento`, `nuxt`, `wix`). |
-| `&lhFilter=<tab>` | Jumps to a Lighthouse tab (`overview`, `performance`, `accessibility`, `best-practices`, `seo`, `diagnostics`). |
-| `&textFormat=json&jsonView=grid` | Opens **Text Outline** directly in **JSON Grid View**. |
-| `&textFormat=jina` | Opens **Text Outline** directly in **Jina Fetch Studio** with offline sample output. |
-| `?nav=research&demo=1` | Opens standalone **RESEARCH -> LLM Search** with the `cwv-inp` fixture loaded. |
-| `?nav=classifier&demo=1` | Opens standalone **RESEARCH -> Intent Classifier** with the **Search Intent (4-way)** preset loaded. |
-| `#api-keys` | Opens the **Integrations** API key management page directly. |
-| `#about-semantic-page-structure` | Opens the standalone **Methodology** page (also reachable via `?nav=methodology`). |
+| Tool | Canonical Path | Example Offline Deep Link |
+| :--- | :--- | :--- |
+| **New Analysis** | `/` | `/` |
+| **Overview** | `/overview` | `/overview?test=1` |
+| **On-Page Analysis** | `/on-page-analysis` | `/on-page-analysis?test=1&opSub=keywords&opDisplay=graph` |
+| **Knowledge Graph** | `/knowledge-graph` | `/knowledge-graph?test=1&mode=structure&layout=tree` |
+| **Keywords & Volume** | `/keywords` | `/keywords?test=1` |
+| **UX Report (CrUX)** | `/ux-report` | `/ux-report?test=1` |
+| **Lighthouse** | `/lighthouse` | `/lighthouse?test=1&lhBuild=wordpress-rocket&lhFilter=diagnostics` |
+| **Text Outline** | `/text-outline` | `/text-outline?test=1&textFormat=jina&jinaWrapper=chunks` |
+| **Audit Report** | `/audit-report` | `/audit-report?test=1` |
+| **LLM Search** | `/research/llm-search` | `/research/llm-search?demo=1` |
+| **Intent Classifier** | `/research/intent-classifier` | `/research/intent-classifier?demo=1` |
+| **Markdown Editor** | `/writing/markdown-editor` | `/writing/markdown-editor` |
+| **Integrations** | `/integrations` | `/integrations` |
+| **Methodology** | `/methodology` | `/methodology` |
+
+Legacy `?nav=...`, `#api-keys` and `#about-semantic-page-structure` links remain supported and normalise cleanly to their canonical paths.

@@ -45,8 +45,8 @@ Rather than introducing React or another runtime framework, the client studio us
 1. **`createStudio(rootEl)`** creates `StudioCore` containing scoped DOM helpers (`$`, `$$`), HTML escaping (`esc`), computed CSS variable reader (`css`), locale number formatting (`fmt`) and the single mutable `state: StudioState` object.
 2. Each view factory (`createOverviewView`, `createOnPageView`, `createResearchView`, `createClassifierView`, `createGraphView`, `createDetailView`, `createTableView`, `createTextView`, `createReportView`, `createCruxView`, `createLighthouseView`, `createKeysView`) receives `studio` and returns a slice of `StudioHooks`.
 3. **`attachHooks(studio, hooks)`** merges those hook methods onto `studio`. Views call one another solely through hooks (for example `studio.renderTable()` or `studio.fetchJinaForCurrentPage?.(true)`), eliminating circular ES module imports.
-4. **Navigation Shell**: Uses a sticky `268px` left sidebar (`position: sticky; top: 0; height: 100vh; max-height: 100vh`) inside a flex shell (`#page-structure-studio`). `html, body` keeps `overflow-y` unset (with `overflow-x: clip` on `body` only) so `html` remains the single viewport scroll container and sticky headers/sidebar pin reliably across all routes. At `<= 1024px`, the sidebar collapses into an off-canvas drawer toggled by `#btn-mobile-menu`.
-5. **Standalone vs Scan-Scoped Views**: `analyze`, `keys`, `methodology`, `research` (**LLM Search**) and `classifier` (**Intent Classifier**) remain accessible even when `state.data === null`. All other workspace views redirect to `analyze` until a URL/HTML scan or offline fixture is loaded.
+4. **Navigation Shell & Collapsible Sidebar**: Uses a collapsible sticky `268px` left sidebar (`position: sticky; top: 0; height: 100vh; max-height: 100vh`) toggleable via `#btn-sidebar-collapse`, `#btn-mobile-menu` or `⌘\` / `Ctrl+\` (desktop preference stored in `ps_sidebar_collapsed_v1`). `html, body` keeps `overflow-y` unset (with `overflow-x: clip` on `body` only) so `html` remains the single viewport scroll container. At `<= 1024px`, the sidebar collapses into an off-canvas drawer.
+5. **Standalone vs Scan-Scoped Views & Path Routing**: `src/lib/routes.ts` maps every `NavRoute` to a dedicated path URL (`pushState` / `popstate`). `analyze`, `keys`, `methodology`, `research` (**LLM Search**), `classifier` (**Intent Classifier**) and `editor` (**Markdown Editor**) remain accessible even when `state.data === null`. All other workspace views redirect to `analyze` until a URL/HTML scan or offline fixture is loaded.
 
 ## Complete Module Inventory
 
@@ -123,3 +123,6 @@ Rather than introducing React or another runtime framework, the client studio us
 | `ps_api_keys_v1` | Stores user-supplied credentials and defaults for Bing, CrUX, `seodata.dev`, Lighthouse, Jina AI and the selected AI Model provider/model. | Persists until cleared or removed. |
 | `ps_llm_search_history_v1` | Recent standalone **LLM Search** runs and results. | Latest `15` entries. |
 | `ps_classifier_history_v1` | Recent **Intent Classifier** run snapshots. | Latest `5` entries. |
+| `ps_md_library_v1` | Local-first **Markdown Editor** documents and up to `50` version snapshots per document. | Persists until deleted. |
+| `ps_md_custom_css_v1` | Saved Custom CSS rules for **Markdown Editor -> HTML Export**. | Persists until cleared. |
+| `ps_sidebar_collapsed_v1` | Remembers desktop left-sidebar collapse state (`1` or `0`). | Persists across reloads. |

@@ -9,9 +9,10 @@
 - [On-Page Analysis & Knowledge Graphs](On-Page-Analysis-and-Knowledge-Graphs)
 - [CrUX & Lighthouse Telemetry](Performance-Telemetry-CrUX-and-Lighthouse)
 
-**Extraction & Research**
+**Extraction, Research & Writing**
 - [Text Outline, JSON Grid & Jina Fetch Studio](Text-Outline-JSON-Grid-and-Jina-Fetch-Studio)
 - [Research: LLM Search & Intent Classifier](Research-Tools-LLM-Search-and-Intent-Classifier)
+- [Writing: Markdown Editor](Writing-Markdown-Editor)
 
 **Guides & Playbooks**
 - [SEO Workflows & Playbooks](SEO-Workflows-and-Playbooks)

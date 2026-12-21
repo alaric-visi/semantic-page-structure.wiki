@@ -50,7 +50,7 @@ Every outbound webpage fetch (and every direct URL read routed through `/api/jin
 
 ## 4. Automated Test Suite (`npm test`)
 
-19 Vitest suites (`117` tests total) run via `npm test` (`vitest run`):
+21 Vitest suites (`125` tests total) run via `npm test` (`vitest run`):
 
 | Test Suite | Tests | Coverage |
 | :--- | :---: | :--- |
@@ -67,8 +67,10 @@ Every outbound webpage fetch (and every direct URL read routed through `/api/jin
 | `src/lib/__tests__/jina.test.ts` | 5 | Jina Reader headers, frontmatter/XML wrappers, chunk packing and SSRF validation. |
 | `src/lib/__tests__/json-grid.test.ts` | 5 | `measureColumnSizing()` semantic classes and column width heuristics. |
 | `src/lib/__tests__/lighthouse.test.ts` | 14 | PSI parsing, `.lhr.json` import, sanitisation and all 15 Stack Packs / 8 build presets. |
+| `src/lib/__tests__/markdown-editor.test.ts` | 5 | GFM rendering, XSS link blocking, outline extraction, code-fence cleanup, HTML/CSV conversion and HTML export. |
 | `src/lib/__tests__/node-bridge.test.ts` | 5 | `API_ROUTES` parity with `netlify/functions/analyze.mts` and `2 MB` body cap. |
 | `src/lib/__tests__/onpage-keyword.test.ts` | 6 | Porter2 stemming, Zipf IDF, Louvain clustering, Ochiai edges and concordance. |
+| `src/lib/__tests__/routes.test.ts` | 3 | Canonical path round-trips, trailing slashes, legacy `?nav=` / hash resolution and History URL building. |
 | `src/lib/__tests__/security-headers.test.ts` | 3 | Exact parity between `src/lib/security-headers.ts` and `netlify.toml`. |
 | `src/lib/__tests__/seodata.test.ts` | 6 | `seodata.dev` Bearer/anonymous requests, CPC/competition parsing and errors. |
 | `src/lib/__tests__/ssrf.test.ts` | 8 | IPv4/IPv6 blocklists, mapped IPv6 unwrapping, DNS pinning and redirect guards. |
