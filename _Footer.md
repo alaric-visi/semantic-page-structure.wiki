@@ -1,0 +1,1 @@
+Semantic Page Structure Studio documentation · [Main Repository](https://github.com/alaric-visi/semantic-page-structure) · [Issues](https://github.com/alaric-visi/semantic-page-structure/issues) · MIT Licence
