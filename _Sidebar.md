@@ -8,6 +8,7 @@
 - [Semantic Analysis Engine](Semantic-Analysis-Engine)
 - [On-Page Analysis & Knowledge Graphs](On-Page-Analysis-and-Knowledge-Graphs)
 - [CrUX & Lighthouse Telemetry](Performance-Telemetry-CrUX-and-Lighthouse)
+- [DataLayer & Structured Data Audit](DataLayer-and-Structured-Data-Audit)
 
 **Extraction, Research & Writing**
 - [Text Outline, JSON Grid & Jina Fetch Studio](Text-Outline-JSON-Grid-and-Jina-Fetch-Studio)
